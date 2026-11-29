@@ -28,8 +28,10 @@ install -d %{buildroot}/%{_datadir}/ngfd/plugins.d/
 install -m 644 data/ngfd.ini %{buildroot}/%{_datadir}/ngfd/
 install -m 644 data/events.d/* %{buildroot}/%{_datadir}/ngfd/events.d/
 install -m 644 data/plugins.d/* %{buildroot}/%{_datadir}/ngfd/plugins.d/
+install -Dm 644 -t %{buildroot}%{_sysconfdir}/pulse/default.pa.d/ data/pulse/ngfd-dbus-protocol.pa
 
 %files
 %defattr(-,root,root,-)
 %doc COPYING
 %{_datadir}/ngfd/
+%config %{_sysconfdir}/pulse/default.pa.d/ngfd-dbus-protocol.pa
